@@ -53,20 +53,20 @@
 
         <div class="text-center relative">
           <h4 class="text-5xl font-black text-slate-900">{{ $totalPrestasi }}</h4>
-          <p class="text-sm font-bold text-blue-600 uppercase tracking-widest mt-2">Total Prestasi</p>
+          <p class="text-sm font-bold text-primary uppercase tracking-widest mt-2">Total Prestasi</p>
           {{-- Garis Pemisah (Hanya Muncul di Desktop) --}}
           <div class="hidden md:block absolute -right-12 top-1/2 -translate-y-1/2 w-px h-12 bg-gray-200"></div>
         </div>
 
         <div class="text-center relative">
           <h4 class="text-5xl font-black text-slate-900">{{ $countAkademik }}</h4>
-          <p class="text-sm font-bold text-cyan-500 uppercase tracking-widest mt-2">Akademik</p>
+          <p class="text-sm font-bold text-primary uppercase tracking-widest mt-2">Akademik</p>
           <div class="hidden md:block absolute -right-12 top-1/2 -translate-y-1/2 w-px h-12 bg-gray-200"></div>
         </div>
 
         <div class="text-center">
           <h4 class="text-5xl font-black text-slate-900">{{ $countNonAkademik }}</h4>
-          <p class="text-sm font-bold text-indigo-600 uppercase tracking-widest mt-2">Non-Akademik</p>
+          <p class="text-sm font-bold text-primary uppercase tracking-widest mt-2">Non-Akademik</p>
         </div>
 
       </div>
@@ -84,9 +84,9 @@
               {{-- Badge Kategori --}}
               <div class="absolute top-4 left-4">
                 @if ($item->kategori->slug == 'prestasi-akademik')
-                  <span class="px-3 py-1.5 bg-cyan-500 text-white text-[10px] font-bold rounded-full uppercase shadow-sm">Akademik</span>
+                  <span class="px-3 py-1.5 bg-primary text-white text-[10px] font-bold rounded-full uppercase shadow-sm">Akademik</span>
                 @else
-                  <span class="px-3 py-1.5 bg-indigo-500 text-white text-[10px] font-bold rounded-full uppercase shadow-sm">Non-Akademik</span>
+                  <span class="px-3 py-1.5 bg-primary text-white text-[10px] font-bold rounded-full uppercase shadow-sm">Non-Akademik</span>
                 @endif
               </div>
             </div>
@@ -97,7 +97,7 @@
                 <span class="text-gray-400 text-xs font-bold">{{ $item->created_at->translatedFormat('d F Y') }}</span>
               </div>
 
-              <h3 class="text-xl font-black text-slate-900 mb-3 leading-snug group-hover:text-blue-600 transition-colors line-clamp-2">
+              <h3 class="text-xl font-black text-slate-900 mb-3 leading-snug group-hover:text-primary transition-colors line-clamp-2">
                 <a href="{{ route('detail-berita', $item->slug) }}">{{ $item->judul }}</a>
               </h3>
 
@@ -105,7 +105,7 @@
                 {{ Str::limit(strip_tags($item->konten), 120) }}
               </p>
 
-              <a href="{{ route('detail-berita', $item->slug) }}" class="inline-flex items-center text-xs font-bold text-blue-600 hover:text-blue-800 w-max group/link mt-auto">
+              <a href="{{ route('detail-berita', $item->slug) }}" class="inline-flex items-center text-xs font-bold text-primary hover:text-accent w-max group/link mt-auto">
                 Baca Detail <i class="bi bi-arrow-right ml-1 transform group-hover/link:translate-x-1 transition-transform"></i>
               </a>
             </div>

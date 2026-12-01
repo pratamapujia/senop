@@ -33,7 +33,7 @@
     <div class="container mx-auto px-4 max-w-7xl">
 
       <div class="text-center mb-16" data-aos="fade-up">
-        <span class="px-4 py-1.5 rounded-full bg-blue-100 text-blue-600 text-xs font-bold uppercase tracking-widest">Sarana & Prasarana</span>
+        <span class="px-4 py-1.5 rounded-full bg-blue-100 text-primary text-xs font-bold uppercase tracking-widest">Sarana & Prasarana</span>
         <h2 class="text-4xl font-black text-slate-900 mt-4">Fasilitas Unggulan</h2>
       </div>
 

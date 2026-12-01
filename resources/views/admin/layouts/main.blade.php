@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="{{ asset('assets/admin/extensions/fontawesome/css/all.min.css') }}">
 
     <link rel="stylesheet" crossorigin href="{{ asset('assets/admin/compiled/css/app.css') }}">
+
   </head>
 
   <body>

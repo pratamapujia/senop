@@ -54,14 +54,9 @@
             <img src="{{ asset('assets/senop/img/hero.webp') }}" alt="Siswa SMK Senopati" class="w-full h-auto object-cover" loading="lazy">
           </div>
 
-          {{-- Elemen Dekorasi Melayang (Floating Card) - Opsional --}}
           <div
             class="absolute -bottom-4 left-4 md:-bottom-6 md:-left-6 bg-white px-3 py-2.5 rounded-lg shadow-lg md:p-4 md:rounded-xl md:shadow-xl border border-gray-100 flex items-center gap-3 animate-bounce-slow">
-            {{-- Wadah Ikon dengan Animasi Detak (Ping) --}}
             <div class="relative flex items-center justify-center h-5 w-5 md:h-10 md:w-10 shrink-0">
-              {{-- Lingkaran Gelombang Animasi (Di Belakang) --}}
-              <span class="absolute inline-flex h-full w-full rounded-full bg-green-300 opacity-75 animate-ping"></span>
-              {{-- Lingkaran Ikon Utama (Di Depan) --}}
               <div class="relative inline-flex items-center justify-center h-full w-full bg-green-100 rounded-full text-green-600">
                 <i class="bi bi-check-circle-fill text-xl"></i>
               </div>
@@ -578,22 +573,49 @@
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
             @forelse ($agenda as $item)
-              @php $tanggalAgenda = \Carbon\Carbon::parse($item->tanggal); @endphp
-              <div onclick="openAgendaModal(this)" data-judul="{{ $item->judul }}" data-tanggal="{{ $tanggalAgenda->translatedFormat('d F Y') }}" data-tempat="{{ $item->tempat }}"
-                data-deskripsi="{{ $item->deskripsi ?? 'Tidak ada deskripsi tambahan untuk agenda ini.' }}"
+              @php
+                $mulai = \Carbon\Carbon::parse($item->tanggal_mulai);
+                $selesai = $item->tanggal_selesai ? \Carbon\Carbon::parse($item->tanggal_selesai) : null;
+                $isRentang = $selesai && !$mulai->equalTo($selesai);
+
+                // Cek apakah agenda sedang berlangsung hari ini (baik 1 hari maupun rentang hari)
+                $sedangBerlangsung = $isRentang ? now()->between($mulai->copy()->startOfDay(), $selesai->copy()->endOfDay()) : $mulai->isToday();
+
+                // Format teks lengkap untuk atribut data-tanggal di modal
+                if (!$isRentang) {
+                    $teksTanggal = $mulai->translatedFormat('d F Y');
+                } elseif ($mulai->month === $selesai->month && $mulai->year === $selesai->year) {
+                    $teksTanggal = $mulai->format('d') . ' - ' . $selesai->translatedFormat('d F Y');
+                } else {
+                    $teksTanggal = $mulai->translatedFormat('d M Y') . ' - ' . $selesai->translatedFormat('d M Y');
+                }
+              @endphp
+
+              <div onclick="openAgendaModal(this)" data-judul="{{ $item->judul }}" data-tanggal="{{ $teksTanggal }}" data-tempat="{{ $item->tempat }}"
+                data-deskripsi="{{ strip_tags($item->deskripsi ?? 'Tidak ada deskripsi tambahan untuk agenda ini.') }}"
                 class="group bg-white rounded-2xl p-3 md:p-4 border border-gray-100 shadow-sm hover:shadow-lg hover:border-blue-200 transition-all duration-300 flex items-center gap-3 md:gap-4 cursor-pointer h-full relative overflow-hidden">
 
                 <div
-                  class="relative shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-xl bg-blue-50 text-primary flex flex-col items-center justify-center group-hover:scale-105 transition-transform duration-300">
-                  @if ($tanggalAgenda->isToday())
+                  class="relative shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-xl bg-blue-50 text-primary flex flex-col items-center justify-center group-hover:scale-105 transition-transform duration-300 px-1 text-center">
+                  @if ($sedangBerlangsung)
                     <span class="absolute -top-1.5 -left-1.5 flex h-4 w-4">
                       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                       <span class="relative inline-flex rounded-full h-4 w-4 bg-green-500 border-2 border-white"></span>
                     </span>
                   @endif
-                  <span class="text-lg md:text-xl font-black leading-none">{{ $tanggalAgenda->translatedFormat('d') }}</span>
-                  <span class="text-[9px] md:text-[10px] font-bold uppercase mt-1">{{ $tanggalAgenda->translatedFormat('F') }}</span>
+
+                  @if (!$isRentang)
+                    <span class="text-lg md:text-xl font-black leading-none">{{ $mulai->translatedFormat('d') }}</span>
+                    <span class="text-[9px] md:text-[10px] font-bold uppercase mt-1">{{ $mulai->translatedFormat('M') }}</span>
+                  @elseif ($mulai->month === $selesai->month && $mulai->year === $selesai->year)
+                    <span class="text-sm md:text-base font-black leading-none">{{ $mulai->format('d') }}-{{ $selesai->format('d') }}</span>
+                    <span class="text-[9px] md:text-[10px] font-bold uppercase mt-1">{{ $mulai->translatedFormat('M') }}</span>
+                  @else
+                    <span class="text-[11px] md:text-xs font-black leading-tight">{{ $mulai->format('d') }} {{ $mulai->translatedFormat('M') }}</span>
+                    <span class="text-[9px] font-bold uppercase leading-tight mt-0.5">s/d {{ $selesai->format('d') }} {{ $selesai->translatedFormat('M') }}</span>
+                  @endif
                 </div>
+
                 <div class="flex-1 min-w-0">
                   <h4 class="text-sm md:text-base font-bold text-header group-hover:text-gray-700 transition-colors mb-1 line-clamp-2 leading-snug">
                     {{ $item->judul }}

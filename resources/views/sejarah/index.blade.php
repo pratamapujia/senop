@@ -54,56 +54,56 @@
 
           <div class="relative flex flex-col md:flex-row items-center group" data-aos="fade-up">
             <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
-              <div class="inline-block px-4 py-1 rounded-full bg-blue-600 text-white text-sm font-black mb-3 shadow-lg shadow-blue-200">1995</div>
+              <div class="inline-block px-4 py-1 rounded-full bg-primary text-white text-sm font-black mb-3 shadow-lg shadow-primary">1995</div>
               <h3 class="text-2xl font-black text-slate-900 mb-3">Awal Mula Pendirian</h3>
               <p class="text-gray-500 leading-relaxed">SMK Senopati didirikan di atas lahan seluas 2 hektar dengan visi awal mencetak tenaga ahli di bidang teknik mesin yang sangat dibutuhkan pada era
                 industrialisasi saat itu.</p>
             </div>
             {{-- Titik Tengah --}}
             <div
-              class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-blue-600 border-4 border-white shadow-sm hidden md:block group-hover:scale-150 transition-transform duration-300">
+              class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-white shadow-sm hidden md:block group-hover:scale-150 transition-transform duration-300">
             </div>
             <div class="md:w-1/2"></div>
           </div>
 
           <div class="relative flex flex-col md:flex-row-reverse items-center group" data-aos="fade-up">
             <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
-              <div class="inline-block px-4 py-1 rounded-full bg-cyan-500 text-white text-sm font-black mb-3 shadow-lg shadow-cyan-200">2005</div>
+              <div class="inline-block px-4 py-1 rounded-full bg-primary text-white text-sm font-black mb-3 shadow-lg shadow-primary">2005</div>
               <h3 class="text-2xl font-black text-slate-900 mb-3">Ekspansi Bidang Keahlian</h3>
               <p class="text-gray-500 leading-relaxed">Seiring perkembangan teknologi, sekolah membuka jurusan Teknik Informatika dan Komunikasi untuk menjawab tantangan era digital gelombang pertama di
                 Indonesia.</p>
             </div>
             {{-- Titik Tengah --}}
             <div
-              class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-cyan-500 border-4 border-white shadow-sm hidden md:block group-hover:scale-150 transition-transform duration-300">
+              class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-white shadow-sm hidden md:block group-hover:scale-150 transition-transform duration-300">
             </div>
             <div class="md:w-1/2"></div>
           </div>
 
           <div class="relative flex flex-col md:flex-row items-center group" data-aos="fade-up">
-            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
-              <div class="inline-block px-4 py-1 rounded-full bg-indigo-600 text-white text-sm font-black mb-3 shadow-lg shadow-indigo-200">2018</div>
+            <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
+              <div class="inline-block px-4 py-1 rounded-full bg-primary text-white text-sm font-black mb-3 shadow-lg shadow-primary">2018</div>
               <h3 class="text-2xl font-black text-slate-900 mb-3">Pencapaian Akreditasi A</h3>
               <p class="text-gray-500 leading-relaxed">Berhasil meraih predikat akreditasi 'Unggul' dari BAN-SM dan mulai menjalin kerjasama internasional dengan beberapa perusahaan manufaktur global.
               </p>
             </div>
             {{-- Titik Tengah --}}
             <div
-              class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-indigo-600 border-4 border-white shadow-sm hidden md:block group-hover:scale-150 transition-transform duration-300">
+              class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-white shadow-sm hidden md:block group-hover:scale-150 transition-transform duration-300">
             </div>
             <div class="md:w-1/2"></div>
           </div>
 
           <div class="relative flex flex-col md:flex-row-reverse items-center group" data-aos="fade-up">
             <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
-              <div class="inline-block px-4 py-1 rounded-full bg-slate-900 text-white text-sm font-black mb-3 shadow-lg shadow-slate-300">Sekarang</div>
+              <div class="inline-block px-4 py-1 rounded-full bg-primary text-white text-sm font-black mb-3 shadow-lg shadow-primary">Sekarang</div>
               <h3 class="text-2xl font-black text-slate-900 mb-3">Transformasi Digital Modern</h3>
               <p class="text-gray-500 leading-relaxed">Mengimplementasikan Kurikulum Merdeka dan menjadi sekolah rujukan digital dengan fasilitas smart classroom dan laboratorium terintegrasi cloud
                 computing.</p>
             </div>
             {{-- Titik Tengah --}}
             <div
-              class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-slate-900 border-4 border-white shadow-sm hidden md:block group-hover:scale-150 transition-transform duration-300">
+              class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-white shadow-sm hidden md:block group-hover:scale-150 transition-transform duration-300">
             </div>
             <div class="md:w-1/2"></div>
           </div>

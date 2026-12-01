@@ -44,10 +44,31 @@
             </thead>
             <tbody>
               @foreach ($agenda as $item)
+                @php
+                  $mulai = \Carbon\Carbon::parse($item->tanggal_mulai);
+                  $selesai = $item->tanggal_selesai ? \Carbon\Carbon::parse($item->tanggal_selesai) : null;
+                  $isRentang = $selesai && !$mulai->equalTo($selesai);
+
+                  if (!$isRentang) {
+                      $teksTanggal = $mulai->translatedFormat('d M Y');
+                  } elseif ($mulai->month === $selesai->month && $mulai->year === $selesai->year) {
+                      $teksTanggal = $mulai->format('d') . ' - ' . $selesai->translatedFormat('d M Y');
+                  } else {
+                      $teksTanggal = $mulai->translatedFormat('d M Y') . ' - ' . $selesai->translatedFormat('d M Y');
+                  }
+                @endphp
+
                 <tr>
                   <td>{{ $loop->iteration }}</td>
                   <td>{{ $item->judul }}</td>
-                  <td>{{ $item->tanggal }}</td>
+                  <td>
+                    {{ $teksTanggal }}
+                    @if ($isRentang)
+                      <small class="badge bg-light-danger text-danger ms-1">
+                        {{ $mulai->diffInDays($selesai) + 1 }} Hari
+                      </small>
+                    @endif
+                  </td>
                   <td>{{ $item->tempat }}</td>
                   <td title="{{ strip_tags($item->deskripsi) }}" style="cursor: help;">
                     {{ Str::limit(strip_tags($item->deskripsi), 30) }}

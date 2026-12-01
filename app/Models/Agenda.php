@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Agenda extends Model
 {
     use HasFactory;
-    
+
     protected $table = 'agenda';
     protected $primaryKey = 'id';
-    protected $fillable = ['judul', 'deskripsi', 'tanggal', 'tempat',];
+    protected $fillable = ['judul', 'deskripsi', 'tanggal_mulai', 'tanggal_selesai', 'tempat',];
 }

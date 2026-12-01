@@ -118,29 +118,45 @@ document.addEventListener("DOMContentLoaded", function () {
     progressWrap.addEventListener("click", function (event) {
         event.preventDefault();
 
-        // Cek jika pakai Lenis
-        if (typeof Lenis !== "undefined" && window.lenis) {
-            window.lenis.scrollTo(0);
+        if (window.lenis) {
+            window.lenis.scrollTo(0, {
+                duration: 3.5,
+            });
         } else {
-            // Fallback scroll biasa
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
     });
 });
 
-// Loader Preloader
-// 1. Menghilangkan Preloader saat halaman selesai dimuat
-window.addEventListener("load", function () {
+// Fungsi terpusat untuk menyembunyikan preloader
+function hidePreloader() {
     const preloader = document.getElementById("preloader");
-    if (preloader) {
-        preloader.style.opacity = "0"; // Efek memudar
+    if (preloader && preloader.style.display !== "none") {
+        preloader.style.opacity = "0";
         setTimeout(() => {
-            preloader.style.display = "none"; // Menghilangkan elemen dari dokumen
-        }, 500); // Durasi ini menyesuaikan class 'duration-500' di HTML
+            preloader.style.display = "none";
+        }, 500); // Menyesuaikan class 'duration-500'
+    }
+}
+
+// 1. Menghilangkan Preloader saat halaman pertama kali selesai dimuat
+window.addEventListener("load", hidePreloader);
+
+// 2. Menghilangkan Preloader saat pengguna menekan tombol Back / Forward (bfcache)
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+        const preloader = document.getElementById("preloader");
+        if (preloader) {
+            // Langsung sembunyikan tanpa jeda agar halaman sebelumnya langsung terlihat
+            preloader.style.opacity = "0";
+            preloader.style.display = "none";
+        }
+    } else {
+        hidePreloader();
     }
 });
 
-// 2. Memunculkan Preloader saat pindah halaman (klik link)
+// 3. Memunculkan Preloader saat pindah halaman (klik link)
 document.addEventListener("DOMContentLoaded", () => {
     const links = document.querySelectorAll("a");
 
@@ -149,17 +165,22 @@ document.addEventListener("DOMContentLoaded", () => {
             const href = this.getAttribute("href");
             const target = this.getAttribute("target");
 
-            // Pastikan link valid (bukan anchor #, bukan tab baru, dan bukan link kosong)
+            // Pengecualian tambahan untuk link download, tel:, mailto:, dan modifier key (Ctrl/Cmd + Klik)
             if (
                 href &&
                 href !== "#" &&
+                !href.startsWith("#") &&
                 !href.startsWith("javascript") &&
-                target !== "_blank"
+                !href.startsWith("mailto:") &&
+                !href.startsWith("tel:") &&
+                !this.hasAttribute("download") &&
+                target !== "_blank" &&
+                !e.ctrlKey &&
+                !e.metaKey
             ) {
                 const preloader = document.getElementById("preloader");
                 if (preloader) {
                     preloader.style.display = "flex";
-                    // Jeda tipis agar display:flex ter-render sebelum transisi opacity
                     setTimeout(() => {
                         preloader.style.opacity = "1";
                     }, 10);

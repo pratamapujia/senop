@@ -1,3 +1,4 @@
+@import '@fontsource-variable/plus-jakarta-sans';
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
@@ -7,17 +8,33 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Poppins', sans-serif;
+    /* ==========================================================================
+       1. TYPOGRAPHY
+       ========================================================================== */
+    --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* ==========================================================================
+       2. BRAND & SEMANTIC COLORS
+       ========================================================================== */
     --color-primary: #3674b5;
+    --color-primary-hover: #2b5d91;
     --color-accent: #5678ab;
     --color-secondary: #ebebeb;
-    --color-header: #364153;
-    --color-background: #f1f5f9;
 
-    --animate-blob: 'blob 7s infinite', 'bounce-slow':'bounce 3s infinite';
+    --color-surface: #ffffff;
+    --color-background: #f1f5f9;
+    --color-header: #364153;
+
+    /* ==========================================================================
+       3. CUSTOM ANIMATIONS & KEYFRAMES
+       ========================================================================== */
+    --animate-blob: blob 7s infinite;
+    --animate-bounce-slow: bounce 3s infinite;
 
     @keyframes blob {
-        0% {
+
+        0%,
+        100% {
             transform: translate(0px, 0px) scale(1);
         }
 
@@ -28,9 +45,22 @@
         66% {
             transform: translate(-20px, 20px) scale(0.9);
         }
+    }
+}
 
-        100% {
-            transform: translate(0px, 0px) scale(1);
-        }
+/* ==========================================================================
+   4. BASE STYLES
+   ========================================================================== */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        background-color: var(--color-background);
+        color: var(--color-header);
+        font-family: var(--font-sans);
     }
 }

@@ -50,26 +50,58 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
 
         @forelse ($agenda as $item)
+          @php
+            $mulai = \Carbon\Carbon::parse($item->tanggal_mulai);
+            $selesai = $item->tanggal_selesai ? \Carbon\Carbon::parse($item->tanggal_selesai) : null;
+            $isRentang = $selesai && !$mulai->equalTo($selesai);
+
+            // Format teks tanggal lengkap untuk kartu & modal
+            if (!$isRentang) {
+                $teksTanggal = $mulai->translatedFormat('l, d F Y');
+            } elseif ($mulai->month === $selesai->month && $mulai->year === $selesai->year) {
+                $teksTanggal = $mulai->format('d') . ' - ' . $selesai->translatedFormat('d F Y');
+            } else {
+                $teksTanggal = $mulai->translatedFormat('d M Y') . ' - ' . $selesai->translatedFormat('d M Y');
+            }
+          @endphp
+
           <div
             class="group relative bg-white rounded-2xl p-6 lg:p-8 shadow-sm border border-gray-100 hover:shadow-xl hover:shadow-blue-900/5 hover:-translate-y-1 transition-all duration-300 flex flex-col h-full overflow-hidden">
 
-            @php
-              $formatTgl = \Carbon\Carbon::parse($item->tanggal);
-            @endphp
-            {{-- HEADER KARTU (Sama seperti sebelumnya) --}}
+            {{-- HEADER KARTU --}}
             <div class="flex gap-5 items-start mb-5">
-              <div class="shrink-0 w-16 h-16 bg-blue-50/50 rounded-2xl flex flex-col items-center justify-center border border-blue-100/50 group-hover:bg-primary transition-colors duration-300">
-                <span class="text-xl font-black text-primary group-hover:text-white leading-none">
-                  {{ $formatTgl->format('d') }}
-                </span>
-                <span class="text-[10px] font-bold text-accent group-hover:text-blue-100 uppercase tracking-widest mt-1">
-                  {{ $formatTgl->translatedFormat('M') }}
-                </span>
+              {{-- Kotak Badge Tanggal --}}
+              <div
+                class="shrink-0 w-16 h-16 bg-blue-50/50 rounded-2xl flex flex-col items-center justify-center border border-blue-100/50 group-hover:bg-primary transition-colors duration-300 px-1 text-center">
+                @if (!$isRentang)
+                  <span class="text-xl font-black text-primary group-hover:text-white leading-none">
+                    {{ $mulai->format('d') }}
+                  </span>
+                  <span class="text-[10px] font-bold text-accent group-hover:text-blue-100 uppercase tracking-widest mt-1">
+                    {{ $mulai->translatedFormat('M') }}
+                  </span>
+                @elseif ($mulai->month === $selesai->month && $mulai->year === $selesai->year)
+                  <span class="text-base font-black text-primary group-hover:text-white leading-none">
+                    {{ $mulai->format('d') }}-{{ $selesai->format('d') }}
+                  </span>
+                  <span class="text-[10px] font-bold text-accent group-hover:text-blue-100 uppercase tracking-widest mt-1">
+                    {{ $mulai->translatedFormat('M') }}
+                  </span>
+                @else
+                  <span class="text-xs font-black text-primary group-hover:text-white leading-tight">
+                    {{ $mulai->format('d') }} {{ $mulai->translatedFormat('M') }}
+                  </span>
+                  <span class="text-[10px] font-bold text-accent group-hover:text-blue-100 uppercase leading-tight mt-0.5">
+                    s/d {{ $selesai->format('d') }} {{ $selesai->translatedFormat('M') }}
+                  </span>
+                @endif
               </div>
+
+              {{-- Detail Waktu & Tempat --}}
               <div class="flex flex-col gap-2 pt-1">
                 <span class="text-gray-500 text-xs font-medium flex items-center gap-1.5">
                   <i class="bi bi-calendar-event text-primary/70"></i>
-                  {{ $formatTgl->translatedFormat('l, d F Y') }}
+                  {{ $teksTanggal }}
                 </span>
                 <span class="px-3 py-1 bg-slate-50 text-slate-600 rounded-full text-[10px] font-bold uppercase tracking-widest w-max border border-slate-100 flex items-center gap-1.5">
                   <i class="bi bi-geo-alt-fill text-gray-400"></i> {{ Str::limit($item->tempat, 25) }}
@@ -104,9 +136,8 @@
             {{-- DATA TERSEMBUNYI UNTUK MODAL --}}
             <div id="agenda-data-{{ $item->id }}" class="hidden">
               <div class="data-title">{{ $item->judul }}</div>
-              <div class="data-date">{{ $formatTgl->translatedFormat('l, d F Y') }}</div>
+              <div class="data-date">{{ $teksTanggal }}</div>
               <div class="data-place">{{ $item->tempat }}</div>
-              {{-- Gunakan {!! !!} agar tag HTML dari Purifier tereksekusi dengan benar --}}
               <div class="data-desc">{!! $item->deskripsi !!}</div>
             </div>
 
