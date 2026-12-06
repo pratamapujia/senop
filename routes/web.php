@@ -13,6 +13,7 @@ use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\PrestasiController;
 use App\Http\Controllers\StrukturController;
 use App\Http\Controllers\TestimoniController;
+use App\Models\Pendaftaran;
 use Illuminate\Support\Facades\Route;
 
 // Route Landing Page
@@ -73,6 +74,7 @@ Route::middleware('guest:admin')->group(function () {
 
     // SPMB
     Route::get('/info-spmb', [PendaftaranController::class, 'spmbLanding'])->name('spmb');
+    Route::get('/spmb/pendaftaran', [PendaftaranController::class, 'spmbPendaftaran'])->name('spmb.pendaftaran');
 });
 
 
@@ -92,8 +94,11 @@ Route::middleware('auth:admin')->group(function () {
     Route::resource('dm-jurusan', JurusanController::class);
     Route::resource('spmb', PendaftaranController::class)->only('index', 'store', 'destroy');
 
-    // Rute untuk mengubah status saja (tanpa edit foto/konten)
+    // Rute untuk mengubah status berita saja (tanpa edit foto/konten)
     Route::patch('berita/{berita}/status', [BeritaController::class, 'updateStatus'])->name('dm-berita.update-status');
+
+    // Rute untuk mengubah status buka tutup SPMB saja (tanpa edit data lainnya)
+    Route::patch('spmb/toggle-status', [PendaftaranController::class, 'toggleStatus'])->name('spmb.toggle-status');
 
     // Logout Admin
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');

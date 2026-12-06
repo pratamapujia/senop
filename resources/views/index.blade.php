@@ -1,6 +1,9 @@
 @extends('layouts.main')
 
 @section('main')
+  @php
+    $spmbAktif = \App\Models\Pendaftaran::isSedangBuka();
+  @endphp
   <section id="hero" class="relative -mt-32 pt-48 pb-20 lg:pt-60 lg:pb-28 bg-gray-50 overflow-hidden">
 
     {{-- Container Utama --}}
@@ -9,6 +12,22 @@
 
         {{-- KOLOM KIRI: Teks & CTA --}}
         <div class="order-1 flex flex-col items-center lg:items-start text-center lg:text-left" data-aos="fade-up" data-aos-delay="100">
+
+          @if ($spmbAktif)
+            <a href="{{ route('spmb.pendaftaran') }}"
+              class="group inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 hover:bg-emerald-100/80 transition-all mb-5 shadow-xs">
+              <span class="relative flex h-2.5 w-2.5 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              </span>
+              <span class="text-[11px] md:text-xs font-extrabold text-emerald-800 tracking-wide">
+                SPMB {{ $spmbAktif->tahun_ajaran }} Telah Dibuka!
+              </span>
+              <span class="text-[11px] md:text-xs font-bold text-primary group-hover:translate-x-0.5 transition-transform flex items-center gap-1">
+                Daftar Sekarang <i class="bi bi-arrow-right"></i>
+              </span>
+            </a>
+          @endif
 
           <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-header leading-tight mb-4">
             Selamat Datang di <br>
@@ -899,6 +918,42 @@
       </div>
     </div>
   </section>
+  @if ($spmbAktif)
+    <div id="spmb-floating-notif"
+      class="fixed bottom-20 sm:bottom-5 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-sm z-40 bg-white/95 backdrop-blur-md border border-blue-100 rounded-2xl p-4 shadow-2xl shadow-slate-900/15 transition-all duration-300">
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-primary flex items-center justify-center shrink-0 mt-0.5">
+          <i class="bi bi-megaphone-fill text-lg"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-600 uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Pendaftaran Dibuka
+            </span>
+            <button type="button" onclick="document.getElementById('spmb-floating-notif').remove()" class="text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+              aria-label="Tutup notifikasi">
+              <i class="bi bi-x-lg text-xs"></i>
+            </button>
+          </div>
+          <h4 class="text-sm font-black text-slate-900 mt-0.5">
+            SPMB Tahun Ajaran {{ $spmbAktif->tahun_ajaran }}
+          </h4>
+          <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+            Ditutup pada <strong>{{ $spmbAktif->tanggal_tutup->translatedFormat('d M Y, H:i') }} WIB</strong>.
+          </p>
+          <div class="mt-3 flex items-center gap-2">
+            <a href="{{ route('spmb.pendaftaran') }}" class="px-3.5 py-1.5 rounded-full bg-primary hover:bg-accent text-white text-xs font-bold transition-colors">
+              Daftar Sekarang
+            </a>
+            <a href="{{ route('spmb') }}" class="px-3 py-1.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold transition-colors">
+              Lihat Alur
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  @endif
 @endsection
 
 @section('js')
