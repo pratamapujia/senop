@@ -59,9 +59,7 @@
       </div>
 
       @if ($status === 'aktif')
-        {{-- =================================================================
-             1. TAMPILAN SAAT PERIODE SPMB AKTIF (FORMULIR DITAMPILKAN)
-             ================================================================= --}}
+        {{-- Banner Status Aktif --}}
         <div class="mb-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3" data-aos="fade-up">
           <div class="flex items-center gap-3">
             <span class="relative flex h-3 w-3 shrink-0">
@@ -79,37 +77,69 @@
           @endif
         </div>
 
-        {{-- Card Form --}}
+        {{-- Card Form Multi-Step --}}
         <div class="bg-white rounded-3xl p-6 md:p-10 border border-gray-200/80 shadow-xl shadow-slate-200/50" data-aos="fade-up">
 
-          <div class="border-b border-gray-100 pb-6 mb-8">
-            <h2 class="text-2xl font-black text-slate-900">Data Calon Peserta Didik</h2>
-            <p class="text-sm text-gray-500 mt-1">Pastikan semua kolom bertanda bintang (<span class="text-red-500">*</span>) diisi dengan data yang valid.</p>
+          {{-- STEPPER / INDIKATOR LANGKAH --}}
+          <div class="mb-10">
+            <div class="relative flex items-center justify-between max-w-2xl mx-auto">
+              {{-- Garis Background --}}
+              <div class="absolute left-0 top-5 w-full h-1 bg-gray-200 rounded-full -z-0"></div>
+              {{-- Garis Progress Aktif --}}
+              <div id="step-progress-bar" class="absolute left-0 top-5 h-1 bg-primary rounded-full -z-0 transition-all duration-500" style="width: 0%;"></div>
+
+              @php
+                $steps = [
+                    1 => 'Data Siswa',
+                    2 => 'Orang Tua',
+                    3 => 'Berkas',
+                    4 => 'Review',
+                ];
+              @endphp
+
+              @foreach ($steps as $num => $label)
+                <div class="relative z-10 flex flex-col items-center">
+                  <div id="step-circle-{{ $num }}"
+                    class="w-10 h-10 rounded-full flex items-center justify-center font-black text-sm border-2 transition-all duration-300 {{ $num === 1 ? 'bg-primary border-primary text-white shadow-lg shadow-blue-900/20' : 'bg-white border-gray-300 text-gray-400' }}">
+                    {{ $num }}
+                  </div>
+                  <span id="step-label-{{ $num }}" class="mt-2 text-[11px] md:text-xs font-bold transition-colors duration-300 {{ $num === 1 ? 'text-primary' : 'text-gray-400' }}">
+                    {{ $label }}
+                  </span>
+                </div>
+              @endforeach
+            </div>
           </div>
 
           <form id="formPpdb" class="space-y-6">
 
-            {{-- Baris 1: Nama Lengkap & Asal Sekolah --}}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label for="nama_lengkap" class="block text-sm font-bold text-slate-800 mb-2">
-                  Nama Lengkap Calon Siswa <span class="text-red-500">*</span>
-                </label>
-                <input type="text" id="nama_lengkap" required placeholder="Sesuai Ijazah / Akta Kelahiran"
-                  class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-slate-900 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+            {{-- =============================================================
+           STEP 1: DATA DIRI SISWA
+           ============================================================= --}}
+            <div id="step-1" class="step-panel space-y-6">
+              <div class="border-b border-gray-100 pb-4">
+                <h2 class="text-xl md:text-2xl font-black text-slate-900">Step 1: Data Diri Calon Siswa</h2>
+                <p class="text-sm text-gray-500 mt-1">Pastikan semua kolom bertanda bintang (<span class="text-red-500">*</span>) diisi sesuai dokumen resmi.</p>
               </div>
 
-              <div>
-                <label for="asal_sekolah" class="block text-sm font-bold text-slate-800 mb-2">
-                  Asal Sekolah (SMP / MTs) <span class="text-red-500">*</span>
-                </label>
-                <input type="text" id="asal_sekolah" required placeholder="Contoh: SMP Negeri 1 Sedati"
-                  class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-slate-900 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
-              </div>
-            </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label for="nama_lengkap" class="block text-sm font-bold text-slate-800 mb-2">
+                    Nama Lengkap Calon Siswa <span class="text-red-500">*</span>
+                  </label>
+                  <input type="text" id="nama_lengkap" required placeholder="Sesuai Ijazah / Akta Kelahiran"
+                    class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-slate-900 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+                </div>
 
-            {{-- Baris 2: Pilihan Jurusan & Nama Orang Tua --}}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label for="asal_sekolah" class="block text-sm font-bold text-slate-800 mb-2">
+                    Asal Sekolah (SMP / MTs) <span class="text-red-500">*</span>
+                  </label>
+                  <input type="text" id="asal_sekolah" required placeholder="Contoh: SMP Negeri 1 Sedati"
+                    class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-slate-900 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+                </div>
+              </div>
+
               <div>
                 <label for="jurusan" class="block text-sm font-bold text-slate-800 mb-2">
                   Pilihan Jurusan <span class="text-red-500">*</span>
@@ -126,39 +156,75 @@
                 </select>
               </div>
 
-              <div>
-                <label for="nama_ortu" class="block text-sm font-bold text-slate-800 mb-2">
-                  Nama Orang Tua / Wali <span class="text-red-500">*</span>
-                </label>
-                <input type="text" id="nama_ortu" required placeholder="Nama Ayah / Ibu / Wali"
-                  class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-slate-900 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+              <div class="pt-4 border-t border-gray-100 flex justify-end">
+                <button type="button" onclick="nextStep(1)"
+                  class="px-7 py-3 rounded-full bg-primary hover:bg-accent text-white font-bold text-sm shadow-lg shadow-blue-900/20 transition-all inline-flex items-center gap-2 cursor-pointer">
+                  <span>Lanjut ke Data Orang Tua</span>
+                  <i class="bi bi-arrow-right"></i>
+                </button>
               </div>
             </div>
 
-            {{-- Baris 3: Nomor Telepon / WhatsApp --}}
-            <div>
-              <label for="no_wa" class="block text-sm font-bold text-slate-800 mb-2">
-                Nomor Telepon / WhatsApp Aktif <span class="text-red-500">*</span>
-              </label>
-              <input type="tel" id="no_wa" required placeholder="Contoh: 081234567890 (Nomor siswa atau orang tua yang dapat dihubungi)"
-                class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-slate-900 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
-              <p class="text-xs text-gray-400 mt-1.5">Panitia PPDB akan menghubungi nomor ini untuk konfirmasi berkas dan informasi daftar ulang.</p>
-            </div>
+            {{-- =============================================================
+           STEP 2: DATA ORANG TUA / WALI
+           ============================================================= --}}
+            <div id="step-2" class="step-panel hidden space-y-6">
+              <div class="border-b border-gray-100 pb-4">
+                <h2 class="text-xl md:text-2xl font-black text-slate-900">Step 2: Data Orang Tua / Wali</h2>
+                <p class="text-sm text-gray-500 mt-1">Masukkan informasi orang tua/wali serta nomor WhatsApp yang aktif untuk dihubungi panitia.</p>
+              </div>
 
-            {{-- Baris 4: Alamat Lengkap --}}
-            <div>
-              <label for="alamat" class="block text-sm font-bold text-slate-800 mb-2">
-                Alamat Lengkap <span class="text-red-500">*</span>
-              </label>
-              <textarea id="alamat" rows="3" required placeholder="Tuliskan nama jalan, RT/RW, Dusun/Desa, Kecamatan, dan Kabupaten"
-                class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-slate-900 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"></textarea>
-            </div>
-
-            {{-- Baris 5: Upload Berkas --}}
-            <div class="pt-2">
-              <h3 class="text-base font-black text-slate-900 mb-4">Unggah Berkas Persyaratan</h3>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label for="nama_ortu" class="block text-sm font-bold text-slate-800 mb-2">
+                    Nama Orang Tua / Wali <span class="text-red-500">*</span>
+                  </label>
+                  <input type="text" id="nama_ortu" required placeholder="Nama Ayah / Ibu / Wali"
+                    class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-slate-900 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+                </div>
 
+                <div>
+                  <label for="no_wa" class="block text-sm font-bold text-slate-800 mb-2">
+                    Nomor Telepon / WhatsApp Aktif <span class="text-red-500">*</span>
+                  </label>
+                  <input type="tel" id="no_wa" required placeholder="Contoh: 081234567890 (Nomor siswa atau orang tua yang dapat dihubungi)"
+                    class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-slate-900 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+                  <p class="text-xs text-gray-400 mt-1.5">Panitia PPDB akan menghubungi nomor ini untuk konfirmasi berkas dan informasi daftar ulang.</p>
+                </div>
+              </div>
+
+              <div>
+                <label for="alamat" class="block text-sm font-bold text-slate-800 mb-2">
+                  Alamat Lengkap <span class="text-red-500">*</span>
+                </label>
+                <textarea id="alamat" rows="3" required placeholder="Tuliskan nama jalan, RT/RW, Dusun/Desa, Kecamatan, dan Kabupaten"
+                  class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-300 text-slate-900 focus:bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"></textarea>
+              </div>
+
+              <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+                <button type="button" onclick="goToStep(1)"
+                  class="px-6 py-3 rounded-full bg-gray-100 hover:bg-gray-200 text-slate-700 font-bold text-sm transition-colors inline-flex items-center gap-2 cursor-pointer">
+                  <i class="bi bi-arrow-left"></i>
+                  <span>Kembali</span>
+                </button>
+                <button type="button" onclick="nextStep(2)"
+                  class="px-7 py-3 rounded-full bg-primary hover:bg-accent text-white font-bold text-sm shadow-lg shadow-blue-900/20 transition-all inline-flex items-center gap-2 cursor-pointer">
+                  <span>Lanjut ke Berkas</span>
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            {{-- =============================================================
+           STEP 3: KELENGKAPAN BERKAS
+           ============================================================= --}}
+            <div id="step-3" class="step-panel hidden space-y-6">
+              <div class="border-b border-gray-100 pb-4">
+                <h2 class="text-xl md:text-2xl font-black text-slate-900">Step 3: Kelengkapan Berkas</h2>
+                <p class="text-sm text-gray-500 mt-1">Unggah Kartu Keluarga (KK) dan Pas Foto pendaftar dalam kondisi jelas dan terbaca (maksimal 2MB per file).</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {{-- File KK --}}
                 <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200 flex flex-col justify-between">
                   <div>
@@ -171,7 +237,6 @@
                       class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-blue-100 file:text-primary hover:file:text-accent cursor-pointer">
                   </div>
 
-                  {{-- Container Preview KK --}}
                   <div id="preview_kk_box" class="hidden mt-4 pt-4 border-t border-gray-200/80">
                     <div class="flex items-center justify-between mb-2">
                       <span class="text-xs font-bold text-slate-600">Pratinjau KK:</span>
@@ -179,13 +244,9 @@
                         Hapus
                       </button>
                     </div>
-                    {{-- Preview Gambar --}}
                     <img id="preview_kk_img" src="" alt="Preview KK" class="hidden w-full h-44 object-contain bg-white rounded-xl border border-gray-200 p-1">
-                    {{-- Preview PDF --}}
                     <div id="preview_kk_pdf" class="hidden items-center gap-3 p-3 bg-white rounded-xl border border-gray-200">
-                      <div class="w-10 h-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center shrink-0 font-black text-xs">
-                        PDF
-                      </div>
+                      <div class="w-10 h-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center shrink-0 font-black text-xs">PDF</div>
                       <p id="preview_kk_name" class="text-xs font-semibold text-slate-700 truncate"></p>
                     </div>
                   </div>
@@ -202,7 +263,6 @@
                       class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-blue-100 file:text-primary hover:file:text-accent cursor-pointer">
                   </div>
 
-                  {{-- Container Preview Pas Foto --}}
                   <div id="preview_foto_box" class="hidden mt-4 pt-4 border-t border-gray-200/80">
                     <div class="flex items-center justify-between mb-2">
                       <span class="text-xs font-bold text-slate-600">Pratinjau Pas Foto:</span>
@@ -215,86 +275,116 @@
                     </div>
                   </div>
                 </div>
+              </div>
 
+              <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
+                <button type="button" onclick="goToStep(2)"
+                  class="px-6 py-3 rounded-full bg-gray-100 hover:bg-gray-200 text-slate-700 font-bold text-sm transition-colors inline-flex items-center gap-2 cursor-pointer">
+                  <i class="bi bi-arrow-left"></i>
+                  <span>Kembali</span>
+                </button>
+                <button type="button" onclick="nextStep(3)"
+                  class="px-7 py-3 rounded-full bg-primary hover:bg-accent text-white font-bold text-sm shadow-lg shadow-blue-900/20 transition-all inline-flex items-center gap-2 cursor-pointer">
+                  <span>Review Data</span>
+                  <i class="bi bi-arrow-right"></i>
+                </button>
               </div>
             </div>
 
-            {{-- Tombol Submit --}}
-            <div class="pt-6 border-t border-gray-100">
-              <button type="submit"
-                class="w-full py-4 px-8 rounded-full bg-primary hover:bg-accent text-white font-black text-base shadow-xl shadow-blue-900/20 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                </svg>
-                <span>Kirim Formulir Pendaftaran</span>
-              </button>
+            {{-- =============================================================
+           STEP 4: REVIEW DATA & KIRIM
+           ============================================================= --}}
+            <div id="step-4" class="step-panel hidden space-y-6">
+              <div class="border-b border-gray-100 pb-4">
+                <h2 class="text-xl md:text-2xl font-black text-slate-900">Step 4: Review Data Pendaftaran</h2>
+                <p class="text-sm text-gray-500 mt-1">Periksa kembali seluruh data di bawah ini sebelum mengirim formulir pendaftaran.</p>
+              </div>
+
+              <div class="space-y-4">
+                {{-- Ringkasan Data Siswa --}}
+                <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200">
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider">Data Diri Siswa</h3>
+                    <button type="button" onclick="goToStep(1)" class="text-xs font-bold text-primary hover:underline cursor-pointer">Edit</button>
+                  </div>
+                  <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <div>
+                      <dt class="text-xs text-gray-500 font-semibold">Nama Lengkap</dt>
+                      <dd id="rev_nama_lengkap" class="font-bold text-slate-900">-</dd>
+                    </div>
+                    <div>
+                      <dt class="text-xs text-gray-500 font-semibold">Asal Sekolah</dt>
+                      <dd id="rev_asal_sekolah" class="font-bold text-slate-900">-</dd>
+                    </div>
+                    <div>
+                      <dt class="text-xs text-gray-500 font-semibold">Pilihan Jurusan</dt>
+                      <dd id="rev_jurusan" class="font-bold text-slate-900">-</dd>
+                    </div>
+                    <div class="sm:col-span-2">
+                      <dt class="text-xs text-gray-500 font-semibold">Alamat Lengkap</dt>
+                      <dd id="rev_alamat" class="font-bold text-slate-900">-</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                {{-- Ringkasan Data Orang Tua --}}
+                <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200">
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider">Data Orang Tua / Wali</h3>
+                    <button type="button" onclick="goToStep(2)" class="text-xs font-bold text-primary hover:underline cursor-pointer">Edit</button>
+                  </div>
+                  <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <div>
+                      <dt class="text-xs text-gray-500 font-semibold">Nama Orang Tua / Wali</dt>
+                      <dd id="rev_nama_ortu" class="font-bold text-slate-900">-</dd>
+                    </div>
+                    <div>
+                      <dt class="text-xs text-gray-500 font-semibold">Nomor Telepon / WhatsApp</dt>
+                      <dd id="rev_no_wa" class="font-bold text-slate-900">-</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                {{-- Ringkasan Berkas --}}
+                <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200">
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider">Berkas Persyaratan</h3>
+                    <button type="button" onclick="goToStep(3)" class="text-xs font-bold text-primary hover:underline cursor-pointer">Edit</button>
+                  </div>
+                  <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <div>
+                      <dt class="text-xs text-gray-500 font-semibold">Kartu Keluarga (KK)</dt>
+                      <dd id="rev_file_kk" class="font-bold text-emerald-700 truncate">-</dd>
+                    </div>
+                    <div>
+                      <dt class="text-xs text-gray-500 font-semibold">Pas Foto Pendaftar</dt>
+                      <dd id="rev_file_foto" class="font-bold text-emerald-700 truncate">-</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 leading-relaxed">
+                Dengan menekan tombol <strong>Kirim Formulir Pendaftaran</strong>, saya menyatakan bahwa seluruh data dan berkas yang diunggah adalah benar dan dapat dipertanggungjawabkan.
+              </div>
+
+              <div class="pt-4 border-t border-gray-100 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+                <button type="button" onclick="goToStep(3)"
+                  class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-gray-100 hover:bg-gray-200 text-slate-700 font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer">
+                  <i class="bi bi-arrow-left"></i>
+                  <span>Kembali</span>
+                </button>
+                <button type="submit"
+                  class="w-full sm:w-auto py-3.5 px-8 rounded-full bg-primary hover:bg-accent text-white font-black text-sm md:text-base shadow-xl shadow-blue-900/20 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                  <span>Kirim Formulir Pendaftaran</span>
+                </button>
+              </div>
             </div>
 
           </form>
-        </div>
-      @else
-        {{-- =================================================================
-             2. TAMPILAN SAAT PERIODE SPMB TIDAK AKTIF (FORMULIR DINONAKTIFKAN)
-             ================================================================= --}}
-        <div class="bg-white rounded-3xl p-8 md:p-14 text-center border border-gray-200/80 shadow-xl shadow-slate-200/50 max-w-2xl mx-auto" data-aos="fade-up">
-
-          @if ($status === 'belum_buka')
-            {{-- Kondisi A: Periode Belum Dimulai --}}
-            <div class="w-20 h-20 bg-blue-50 text-primary rounded-2xl flex items-center justify-center mx-auto mb-6 border border-blue-100">
-              <i class="bi bi-hourglass-split text-4xl"></i>
-            </div>
-            <span class="inline-block px-4 py-1.5 rounded-full bg-blue-50 text-primary text-xs font-bold uppercase tracking-wider mb-3">
-              Segera Dibuka
-            </span>
-            <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-3">
-              Formulir Pendaftaran Belum Dibuka
-            </h2>
-            <p class="text-gray-500 text-sm md:text-base leading-relaxed mb-8">
-              Pendaftaran online SPMB Tahun Ajaran <strong>{{ $spmb->tahun_ajaran ?? '2026/2027' }}</strong> akan dibuka secara otomatis sesuai jadwal berikut:
-            </p>
-
-            @if ($spmb && $spmb->tanggal_buka && $spmb->tanggal_tutup)
-              <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 mb-8 inline-block text-left">
-                <div class="flex items-center gap-3 text-sm text-slate-700 mb-2">
-                  <i class="bi bi-calendar-check text-primary text-lg"></i>
-                  <span><strong>Mulai:</strong> {{ $spmb->tanggal_buka->translatedFormat('l, d F Y - H:i') }} WIB</span>
-                </div>
-                <div class="flex items-center gap-3 text-sm text-slate-700">
-                  <i class="bi bi-calendar-x text-rose-500 text-lg"></i>
-                  <span><strong>Berakhir:</strong> {{ $spmb->tanggal_tutup->translatedFormat('l, d F Y - H:i') }} WIB</span>
-                </div>
-              </div>
-            @endif
-          @else
-            {{-- Kondisi B: Periode Sudah Selesai atau Ditutup Manual --}}
-            <div class="w-20 h-20 bg-rose-50 text-rose-500 rounded-2xl flex items-center justify-center mx-auto mb-6 border border-rose-100">
-              <i class="bi bi-lock-fill text-4xl"></i>
-            </div>
-            <span class="inline-block px-4 py-1.5 rounded-full bg-rose-50 text-rose-600 text-xs font-bold uppercase tracking-wider mb-3">
-              Pendaftaran Ditutup
-            </span>
-            <h2 class="text-2xl md:text-3xl font-black text-slate-900 mb-3">
-              Periode Pendaftaran Telah Berakhir
-            </h2>
-            <p class="text-gray-500 text-sm md:text-base leading-relaxed mb-8">
-              {{ $spmb->pesan_tutup ?? 'Terima kasih atas antusiasme Anda. Formulir pendaftaran online SPMB SMK Senopati saat ini telah dinonaktifkan.' }}
-            </p>
-          @endif
-
-          {{-- Tombol Aksi Alternatif --}}
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="{{ route('spmb') }}" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-gray-100 hover:bg-gray-200 text-slate-700 font-bold text-sm transition-colors">
-              Kembali ke Info SPMB
-            </a>
-            @if ($spmb && $spmb->kontak)
-              <a href="https://wa.me/{{ $spmb->kontak }}?text={{ urlencode('Halo Admin SPMB SMK Senopati, saya ingin bertanya mengenai jadwal pendaftaran peserta didik baru.') }}" target="_blank"
-                rel="noopener noreferrer"
-                class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
-                <i class="bi bi-whatsapp"></i> Hubungi Admin SPMB
-              </a>
-            @endif
-          </div>
-
         </div>
       @endif
 
@@ -505,6 +595,88 @@
           });
         }
       });
+
+      let currentStep = 1;
+      const totalSteps = 4;
+
+      function updateStepperUI(step) {
+        const progressBar = document.getElementById('step-progress-bar');
+        progressBar.style.width = `${((step - 1) / (totalSteps - 1)) * 100}%`;
+
+        for (let i = 1; i <= totalSteps; i++) {
+          const circle = document.getElementById(`step-circle-${i}`);
+          const label = document.getElementById(`step-label-${i}`);
+
+          if (i < step) {
+            // Step selesai
+            circle.className = 'w-10 h-10 rounded-full flex items-center justify-center font-black text-sm border-2 bg-emerald-500 border-emerald-500 text-white transition-all duration-300';
+            circle.innerHTML = '<i class="bi bi-check-lg"></i>';
+            label.className = 'mt-2 text-[11px] md:text-xs font-bold text-emerald-600 transition-colors duration-300';
+          } else if (i === step) {
+            // Step aktif
+            circle.className =
+              'w-10 h-10 rounded-full flex items-center justify-center font-black text-sm border-2 bg-primary border-primary text-white shadow-lg shadow-blue-900/20 transition-all duration-300';
+            circle.textContent = i;
+            label.className = 'mt-2 text-[11px] md:text-xs font-bold text-primary transition-colors duration-300';
+          } else {
+            // Step belum tercapai
+            circle.className = 'w-10 h-10 rounded-full flex items-center justify-center font-black text-sm border-2 bg-white border-gray-300 text-gray-400 transition-all duration-300';
+            circle.textContent = i;
+            label.className = 'mt-2 text-[11px] md:text-xs font-bold text-gray-400 transition-colors duration-300';
+          }
+        }
+      }
+
+      function goToStep(step) {
+        document.querySelectorAll('.step-panel').forEach(panel => panel.classList.add('hidden'));
+        document.getElementById(`step-${step}`).classList.remove('hidden');
+        currentStep = step;
+        updateStepperUI(step);
+
+        if (step === 4) {
+          populateReview();
+        }
+
+        // Scroll halus ke atas card formulir
+        document.getElementById('formPpdb').scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+
+      function validateStep(step) {
+        const panel = document.getElementById(`step-${step}`);
+        const inputs = panel.querySelectorAll('input[required], select[required], textarea[required]');
+
+        for (const input of inputs) {
+          if (!input.checkValidity()) {
+            input.reportValidity();
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function nextStep(step) {
+        if (validateStep(step)) {
+          goToStep(step + 1);
+        }
+      }
+
+      function populateReview() {
+        document.getElementById('rev_nama_lengkap').textContent = document.getElementById('nama_lengkap').value.trim() || '-';
+        document.getElementById('rev_asal_sekolah').textContent = document.getElementById('asal_sekolah').value.trim() || '-';
+        document.getElementById('rev_jurusan').textContent = document.getElementById('jurusan').value || '-';
+        document.getElementById('rev_alamat').textContent = document.getElementById('alamat').value.trim() || '-';
+        document.getElementById('rev_nama_ortu').textContent = document.getElementById('nama_ortu').value.trim() || '-';
+        document.getElementById('rev_no_wa').textContent = document.getElementById('no_wa').value.trim() || '-';
+
+        const fileKK = document.getElementById('file_kk').files[0];
+        const fileFoto = document.getElementById('file_foto').files[0];
+
+        document.getElementById('rev_file_kk').textContent = fileKK ? `✓ ${fileKK.name}` : 'Belum dipilih';
+        document.getElementById('rev_file_foto').textContent = fileFoto ? `✓ ${fileFoto.name}` : 'Belum dipilih';
+      }
     </script>
   @endif
 @endsection
