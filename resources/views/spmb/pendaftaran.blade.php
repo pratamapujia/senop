@@ -84,9 +84,9 @@
           <div class="mb-10">
             <div class="relative flex items-center justify-between max-w-2xl mx-auto">
               {{-- Garis Background --}}
-              <div class="absolute left-0 top-5 w-full h-1 bg-gray-200 rounded-full -z-0"></div>
+              <div class="absolute left-0 top-5 w-full h-1 bg-gray-200 rounded-full z-0"></div>
               {{-- Garis Progress Aktif --}}
-              <div id="step-progress-bar" class="absolute left-0 top-5 h-1 bg-primary rounded-full -z-0 transition-all duration-500" style="width: 0%;"></div>
+              <div id="step-progress-bar" class="absolute left-0 top-5 h-1 bg-primary rounded-full z-0 transition-all duration-500" style="width: 0%;"></div>
 
               @php
                 $steps = [
