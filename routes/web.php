@@ -13,7 +13,7 @@ use App\Http\Controllers\PendaftaranController;
 use App\Http\Controllers\PrestasiController;
 use App\Http\Controllers\StrukturController;
 use App\Http\Controllers\TestimoniController;
-use App\Models\Pendaftaran;
+// use App\Models\Pendaftaran;
 use Illuminate\Support\Facades\Route;
 
 // Route Landing Page
